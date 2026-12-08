@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://artisanrepere.github.io/sitemap.xml

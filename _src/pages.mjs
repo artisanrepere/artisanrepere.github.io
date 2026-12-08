@@ -14,9 +14,9 @@ export const SRC = {
   publicsenat: { label: "Public Sénat : calendrier final des dernières séances sur le budget 2027 (presse)", url: "https://www.publicsenat.fr/actualites/politique/budget-2027-le-calendrier-final-des-dernieres-seances-au-parlement" }
 };
 
-const a = (k) => `<a href="${SRC[k].url}" rel="noopener">${SRC[k].label}</a>`;
-const sources = (...ks) => `<section class="sources" aria-labelledby="src"><h2 id="src">Sources officielles</h2><ul>${ks.map((k) => `<li>${a(k)}</li>`).join("")}</ul><p class="date-maj">Page vérifiée le {{DATE_FR}}. Les règles peuvent évoluer : en cas de doute, la page officielle prime.</p></section>`;
-const slot = (name) => `<!-- EMPLACEMENT-NEUTRE:${name} (aucun lien d'affiliation tant qu'aucun programme n'est validé) -->`;
+export const a = (k) => `<a href="${SRC[k].url}" rel="noopener">${SRC[k].label}</a>`;
+export const sources = (...ks) => `<section class="sources" aria-labelledby="src"><h2 id="src">Sources officielles</h2><ul>${ks.map((k) => `<li>${a(k)}</li>`).join("")}</ul><p class="date-maj">Page vérifiée le {{DATE_FR}}. Les règles peuvent évoluer : en cas de doute, la page officielle prime.</p></section>`;
+export const slot = (name) => `<!-- EMPLACEMENT-NEUTRE:${name} (aucun lien d'affiliation tant qu'aucun programme n'est validé) -->`;
 
 export const pages = [
 {

@@ -5,16 +5,29 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { pages } from "./pages.mjs";
+import { pages as pagesBase } from "./pages.mjs";
+import { pagesA } from "./content_a.mjs";
+import { pagesB } from "./content_b.mjs";
+import { pagesC } from "./content_c.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.resolve(here, "..");
-const cfg = JSON.parse(fs.readFileSync(path.join(out, "site.config.json"), "utf8"));
+const outArg = process.argv.find((x) => x.startsWith("--out="));
+const out = outArg ? path.resolve(outArg.slice(6)) : path.resolve(here, "..");
+const cfg = JSON.parse(fs.readFileSync(path.resolve(here, "..", "site.config.json"), "utf8"));
 const publish = process.argv.includes("--publish");
+if (process.argv.includes("--service")) cfg.servicePage = true; // aperçu du service « Visible dans les IA »
+fs.mkdirSync(out, { recursive: true });
+
+// Fusion : les pages de content_c remplacent celles de même adresse (accueil, à propos, artisans-batiment).
+const merged = new Map();
+for (const p of [...pagesBase, ...pagesA, ...pagesB, ...pagesC]) merged.set(p.slug, p);
+const pages = [...merged.values()].filter((p) => !p.service || cfg.servicePage);
 
 if (publish) {
   const problems = [];
   if (cfg.brandNameIsProvisional) problems.push("Le nom de marque est encore provisoire (brandNameIsProvisional = true) : faites la recherche INPI avant de publier.");
+  if (!cfg.inpiChecked) problems.push("La vérification INPI n'est pas confirmée (inpiChecked = false) : faites la recherche INPI (voir nom-disponibilite.md), puis mettez inpiChecked à true.");
+  if (cfg.servicePage && cfg.editor.mode !== "entreprise") problems.push("servicePage est actif (service payant) : l'éditeur doit être une entreprise (editor.mode = \"entreprise\", nom et SIRET renseignés).");
   if (!cfg.baseUrl) problems.push("baseUrl est vide (ex. https://mon-org.github.io/mon-depot).");
   if (!cfg.editor.email) problems.push("editor.email est vide (contact pour signaler une erreur).");
   if (cfg.editor.mode === "entreprise" && (!cfg.editor.name || !cfg.editor.siret)) problems.push("Mode entreprise : editor.name et editor.siret sont obligatoires.");
@@ -29,7 +42,7 @@ const root = (slug) => (slug === "" ? "./" : "../");
 function layout(p) {
   const r = root(p.slug);
   const body = p.body(cfg).replaceAll("{{ROOT}}", r).replaceAll("{{DATE_FR}}", dateFr);
-  const navItems = pages.filter((x) => x.nav).map((x) => {
+  const navItems = [...pages.filter((x) => x.nav)].sort((x, y) => (y.slug === "cas-de-chantier") - (x.slug === "cas-de-chantier")).map((x) => {
     const cur = x.slug === p.slug ? ' aria-current="page"' : "";
     return `<li><a href="${r}${x.slug}/"${cur}>${esc(x.nav)}</a></li>`;
   }).join("");
@@ -91,4 +104,4 @@ if (base) {
   fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
 } else if (fs.existsSync(path.join(out, "sitemap.xml"))) fs.rmSync(path.join(out, "sitemap.xml"));
 
-console.log(`OK : ${pages.length} pages générées dans ${out}${publish ? " (mode publication)" : " (mode brouillon : sitemap absent tant que baseUrl est vide)"}`);
+console.log(`OK : ${pages.length} pages générées dans ${out}${publish ? " (mode publication)" : " (mode brouillon, non vérifié pour publication)"}`);

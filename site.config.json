@@ -1,9 +1,9 @@
 {
-  "brand": "Le Bureau de l'Artisan",
-  "brandShort": "Bureau de l'Artisan",
-  "brandNameIsProvisional": true,
-  "tagline": "Facture électronique 2027 : des réponses courtes, datées et sourcées pour les artisans et micro-entrepreneurs",
-  "baseUrl": "",
+  "brand": "Artisan Repéré",
+  "brandShort": "Artisan Repéré",
+  "brandNameIsProvisional": false,
+  "tagline": "Le guide de facturation des artisans du bâtiment : cas de chantier et facture électronique, réponses courtes, datées et sourcées",
+  "baseUrl": "https://artisanrepere.github.io",
   "basePath": "/",
   "updated": "2026-12-08",
   "language": "fr",
@@ -19,5 +19,7 @@
     "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
     "url": "https://pages.github.com"
   },
-  "affiliateSlotsEnabled": false
+  "affiliateSlotsEnabled": false,
+  "inpiChecked": false,
+  "servicePage": false
 }
