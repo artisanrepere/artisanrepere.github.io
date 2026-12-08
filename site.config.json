@@ -1,0 +1,23 @@
+{
+  "brand": "Le Bureau de l'Artisan",
+  "brandShort": "Bureau de l'Artisan",
+  "brandNameIsProvisional": true,
+  "tagline": "Facture électronique 2027 : des réponses courtes, datées et sourcées pour les artisans et micro-entrepreneurs",
+  "baseUrl": "",
+  "basePath": "/",
+  "updated": "2026-12-08",
+  "language": "fr",
+  "editor": {
+    "mode": "particulier",
+    "name": "",
+    "address": "",
+    "email": "",
+    "siret": ""
+  },
+  "host": {
+    "name": "GitHub, Inc.",
+    "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "url": "https://pages.github.com"
+  },
+  "affiliateSlotsEnabled": false
+}
