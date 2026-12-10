@@ -3,6 +3,7 @@
 import { SRC, sources } from "./pages.mjs";
 import { pagesA } from "./content_a.mjs";
 import { pagesB } from "./content_b.mjs";
+import { pagesD } from "./content_d.mjs";
 
 const svc = (cfg, html) => (cfg.servicePage ? html : "");
 const li = (p) => `<li><a href="{{ROOT}}${p.slug}/">${p.title}</a><p>${p.desc}</p></li>`;
@@ -19,7 +20,7 @@ const extSources = (...ks) => `<section class="sources" aria-labelledby="src"><h
 
 export const pagesC = [
 {
-  slug: "", nav: null, title: "Guide de facturation pour artisans : cas de chantier et facture électronique",
+  slug: "", lastmod: "2026-12-10", nav: null, title: "Guide de facturation pour artisans : cas de chantier et facture électronique",
   desc: "Acompte, situation de travaux, retenue de garantie, autoliquidation, avoir, client particulier : des réponses courtes, datées et sourcées pour les artisans du bâtiment.",
   body: (cfg) => `
 <section class="hero">
@@ -47,6 +48,9 @@ export const pagesC = [
 ${svc(cfg, `<h2>Être trouvé par vos clients</h2>
 <p>Le même public d'artisans se pose une autre question : « mes clients me trouvent-ils sur Google et dans les assistants IA ? » <a href="{{ROOT}}visible-dans-les-ia/">Un mini-audit gratuit est proposé ici</a>. C'est un service distinct du guide.</p>`)}
 
+<h2>Nouveaux guides gratuits</h2>
+<ul class="cartes">${pagesD.map(li).join("")}</ul>
+
 <h2>Notre engagement</h2>
 <ul>
 <li>Chaque date et chaque règle renvoie à une page officielle (impots.gouv.fr, DGFiP, Service-Public).</li>
@@ -59,7 +63,7 @@ ${sources("decouvre", "micro", "faq")}`
 },
 
 {
-  slug: "cas-de-chantier", nav: "Cas de chantier", title: "Cas de chantier : acompte, situation, retenue de garantie, autoliquidation, avoir",
+  slug: "cas-de-chantier", lastmod: "2026-12-10", nav: "Cas de chantier", title: "Cas de chantier : acompte, situation, retenue de garantie, autoliquidation, avoir",
   desc: "Toutes les situations de facturation d'un artisan du bâtiment, avec la règle, la source officielle et ce que la documentation ne détaille pas.",
   body: () => `
 <h1>Cas de chantier : la règle, la source, la limite</h1>
@@ -68,6 +72,8 @@ ${sources("decouvre", "micro", "faq")}`
 <ul class="cartes">${pagesB.slice(0, 6).map(li).join("")}</ul>
 <h2>Clients, documents et plateforme</h2>
 <ul class="cartes">${pagesB.slice(6).map(li).join("")}</ul>
+<h2>Devis, TVA, assurance et paiement</h2>
+<ul class="cartes">${pagesD.map(li).join("")}</ul>
 <h2>Les bases de la réforme</h2>
 <ul class="cartes">${pagesA.map(li).join("")}</ul>
 <p><a href="{{ROOT}}calendrier-facture-electronique/">Calendrier</a> · <a href="{{ROOT}}suis-je-pret/">Outil « Suis-je prêt ? »</a> · <a href="{{ROOT}}artisans-batiment/">Synthèse pour les artisans du bâtiment</a></p>

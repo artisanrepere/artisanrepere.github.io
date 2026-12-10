@@ -5,7 +5,8 @@
   "tagline": "Le guide de facturation des artisans du bâtiment : cas de chantier et facture électronique, réponses courtes, datées et sourcées",
   "baseUrl": "https://artisanrepere.github.io",
   "basePath": "/",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
+  "legacyVerified": "2026-12-08",
   "language": "fr",
   "editor": {
     "mode": "particulier",
